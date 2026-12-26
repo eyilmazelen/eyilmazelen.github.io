@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emine Yılmaz Elen | Kişisel web sitesi</title>
+<meta name="description" content="Emine Yılmaz Elen · Bandırma Onyedi Eylül Üniversitesi. Google Scholar, ORCID, ResearchGate ve GitHub profilleri.">
+<link rel="canonical" href="https://eyilmazelen.github.io/">
+<!-- Search Console HTML meta etiketini buraya ekleyin -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#172f32;font:16px/1.55 system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column;padding:5vh 7vw 3vh}
+header,footer,nav,a{display:flex;align-items:center;justify-content:space-between}
+header,footer{font-size:13px;color:#486461}header{justify-content:flex-end;border-bottom:1px solid #ced7d0;padding-bottom:18px}
+main{width:min(100%,880px);margin:auto;padding:64px 0}
+small{color:#207269;font-weight:600;letter-spacing:.16em;font-size:11px}
+h1{font:normal clamp(40px,7.5vw,94px)/1.1 Georgia,serif;letter-spacing:-.055em;margin:22px 0 16px}
+p{color:#486461;margin:0}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
+a{color:inherit;text-decoration:none;border-top:1px solid #99b0a9;padding:16px 0}
+a:after{content:'↗';color:#207269;font-size:20px}a:hover{color:#207269;border-color:currentColor}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+dialog{max-width:min(92vw,470px);border:none;padding:28px;color:inherit}dialog::backdrop{background:#132f3266}dialog p{margin:14px 0}dialog button{padding:10px}
+@media(max-width:700px){nav{grid-template-columns:1fr 1fr;gap:8px 20px}footer{flex-wrap:wrap;gap:8px}a{font-size:14px}}
+</style>
+</head>
+<body>
+<header><span>Türkiye</span></header>
+<main>
+<small>AKADEMİK PROFİLLER</small>
+<h1>Emine Yılmaz Elen</h1>
+<p>Bandırma Onyedi Eylül Üniversitesi</p>
+<nav aria-label="Profil bağlantıları">
+<a rel="me" href="https://scholar.google.com/citations?user=fjHR_KQAAAAJ">Google Scholar</a>
+<a rel="me" href="https://orcid.org/0009-0001-8980-4835">ORCID</a>
+<a rel="me" href="https://www.researchgate.net/profile/Emine-Yilmaz-Elen">ResearchGate</a>
+<a rel="me" href="https://github.com/eyilmazelen">GitHub</a>
+</nav></main>
+<footer>© Emine Yılmaz Elen<button id="settings">Gizlilik ve çerezler</button></footer>
+<dialog aria-labelledby="heading"><strong id="heading">Gizlilik ve çerezler</strong>
+<p>Bu sayfa GitHub Pages üzerinde barındırılır. Profil bağlantıları ilgili hizmetlerin sitelerine gider.</p>
+<p id="notice">Google Analytics etkin değil. Bu sayfa analiz çerezi kullanmıyor.</p>
+<form method="dialog"><button id="deny" hidden>Reddet</button><button id="allow" hidden>Kabul et</button><button>Kapat</button></form></dialog>
+<script>
+const id = ""; // GA4 ölçüm kimliği
+const box=document.querySelector('dialog'), get=s=>document.getElementById(s);
+get('settings').onclick=()=>box.showModal();
+if(/^G-[A-Z0-9]+$/.test(id)){
+ get('notice').textContent='İzin verirseniz Google Analytics, ziyaretleri, yaklaşık şehir ve cihaz bilgilerini ölçmek için çerez kullanır ve verileri Google’a iletir. Tercihiniz bu tarayıcıda saklanır. İzninizi buradan geri alabilirsiniz. Kapatırsanız mevcut tercih korunur.';
+ get('allow').hidden=get('deny').hidden=false;
+ let choice;
+ try{choice=localStorage.getItem('analytics')}catch{}
+ function save(v){try{localStorage.setItem('analytics',v)}catch{}}
+ function start(){
+ if(window.gtag)return;
+ window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};
+ gtag('js',new Date());gtag('config',id,{cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false});
+ const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(s)
+ }
+ get('allow').onclick=()=>{save('yes');start()};
+ get('deny').onclick=()=>{window['ga-disable-'+id]=true;save('no');for(const c of document.cookie.split(';')){const k=c.trim().split('=')[0];if(/^_ga(_|$)/.test(k))document.cookie=k+'=;Max-Age=0;Path=/'}if(window.gtag)location.reload()};
+ if(choice==='yes')start();else if(!choice)box.showModal();
+}
+</script></body></html>
