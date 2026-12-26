@@ -18,8 +18,16 @@ p{color:#486461;margin:0}nav{display:grid;grid-template-columns:repeat(4,1fr);ga
 a{color:inherit;text-decoration:none;border-top:1px solid #99b0a9;padding:16px 0}
 a:after{content:'↗';color:#207269;font-size:20px}a:hover{color:#207269;border-color:currentColor}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
-dialog{max-width:min(92vw,470px);border:none;padding:28px;color:inherit}dialog::backdrop{background:#132f3266}dialog p{margin:14px 0}dialog button{padding:10px}
+#bar{margin-top:16px;border-top:1px solid #ced7d0;padding-top:14px;font-size:14px}
+.row,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}.row p{flex:1 1 460px}
+#bar button{border:1px solid #207269;color:#155f58;padding:9px 15px;border-radius:7px;text-decoration:none}
+#bar button:hover,#bar button:focus-visible{background:#e3f0eb}
+#info{max-width:74ch;padding:12px 0}#info p{margin-bottom:12px}
 @media(max-width:700px){nav{grid-template-columns:1fr 1fr;gap:8px 20px}footer{flex-wrap:wrap;gap:8px}a{font-size:14px}}
+#bar{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:90dvh;padding:18px 7vw;background:#faf9f5;color:inherit;border:0;border-top:1px solid #99b0a9}
+#bar::backdrop{background:#132f323d}
+body:has(dialog[open]){overflow:hidden}
 </style>
 </head>
 <body>
@@ -35,28 +43,43 @@ dialog{max-width:min(92vw,470px);border:none;padding:28px;color:inherit}dialog::
 <a rel="me" href="https://github.com/eyilmazelen">GitHub</a>
 </nav></main>
 <footer>© Emine Yılmaz Elen<button id="settings">Gizlilik ve çerezler</button></footer>
-<dialog aria-labelledby="heading"><strong id="heading">Gizlilik ve çerezler</strong>
-<p>Bu sayfa GitHub Pages üzerinde barındırılır. Profil bağlantıları ilgili hizmetlerin sitelerine gider.</p>
-<p id="notice">Google Analytics etkin değil. Bu sayfa analiz çerezi kullanmıyor.</p>
-<form method="dialog"><button id="deny" hidden>Reddet</button><button id="allow" hidden>Kabul et</button><button>Kapat</button></form></dialog>
+<dialog id="bar" aria-label="Çerez tercihleri" aria-describedby="summary">
+<div class="row">
+<p id="summary" tabindex="-1" autofocus>Site kullanımını analiz etmek ve kullanıcı deneyimini iyileştirmek amacıyla izninizle Google Analytics kullanılmaktadır.</p>
+<div class="actions"><button id="allow">Kabul Et</button><button id="more" aria-expanded="false" aria-controls="info">Detaylı Bilgi</button></div>
+</div>
+<div id="info" hidden><button id="deny">Analiz çerezlerini reddet</button>
+<p>Onay vermeden de siteyi kullanabilirsiniz. Onay verirseniz Google Analytics çerezleriyle sayfa görüntülemeleri, bağlantı tıklamaları ve cihaz bilgileri Google’a iletilebilir. Google, IP adresinden yaklaşık şehir ve ülke bilgisi çıkarabilir.</p>
+<p>Tercihiniz bu tarayıcıda saklanır. “Gizlilik ve çerezler” bölümünden istediğiniz zaman değiştirebilirsiniz. İzninizi geri aldığınızda yeni ölçümler durur.</p>
+
+</div></dialog>
 <script>
-const id = "G-B3ES0VRKHG"; // GA4 ölçüm kimliği
-const box=document.querySelector('dialog'), get=s=>document.getElementById(s);
-get('settings').onclick=()=>box.showModal();
-if(/^G-[A-Z0-9]+$/.test(id)){
- get('notice').textContent='İzin verirseniz Google Analytics, ziyaretleri, yaklaşık şehir ve cihaz bilgilerini ölçmek için çerez kullanır ve verileri Google’a iletir. Tercihiniz bu tarayıcıda saklanır. İzninizi buradan geri alabilirsiniz. Kapatırsanız mevcut tercih korunur.';
- get('allow').hidden=get('deny').hidden=false;
- let choice;
- try{choice=localStorage.getItem('analytics')}catch{}
- function save(v){try{localStorage.setItem('analytics',v)}catch{}}
+const id="G-B3ES0VRKHG", get=s=>document.getElementById(s);
+let choice;
+try{choice=localStorage.getItem('analytics')}catch{}
+function details(open){
+ get('info').hidden=!open;
+ get('more').setAttribute('aria-expanded',String(open));
+ get('more').textContent=open?'Ayrıntıları kapat':'Detaylı Bilgi';
+ get('deny').textContent=choice==='yes'?'İznimi geri al':'Analiz çerezlerini reddet';
+}
+function save(v){
+ choice=v;
+ try{localStorage.setItem('analytics',v)}catch{}
+ get('bar').close();
+ get('settings').focus({preventScroll:true});
+}
+get('settings').onclick=()=>{details(true);get('bar').showModal();get('more').focus()};
+get('more').onclick=()=>details(get('info').hidden);
  function start(){
  if(window.gtag)return;
  window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};
  gtag('js',new Date());gtag('config',id,{cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false});
  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(s)
  }
- get('allow').onclick=()=>{save('yes');start()};
+ get('allow').onclick=()=>{save('yes');window['ga-disable-'+id]=false;start()};
  get('deny').onclick=()=>{window['ga-disable-'+id]=true;save('no');for(const c of document.cookie.split(';')){const k=c.trim().split('=')[0];if(/^_ga(_|$)/.test(k))document.cookie=k+'=;Max-Age=0;Path=/'}if(window.gtag)location.reload()};
- if(choice==='yes')start();else if(!choice)box.showModal();
-}
+get('bar').oncancel=e=>{if(!choice){e.preventDefault();get('deny').click()}};
+if(choice==='yes')start();
+else if(choice!=='no')get('bar').showModal();
 </script></body></html>
