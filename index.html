@@ -46,7 +46,7 @@ body:has(dialog[open]){overflow:hidden}
 <dialog id="bar" aria-label="Çerez tercihleri" aria-describedby="summary">
 <div class="row">
 <p id="summary" tabindex="-1" autofocus>Site kullanımını analiz etmek ve kullanıcı deneyimini iyileştirmek amacıyla izninizle Google Analytics kullanılmaktadır.</p>
-<div class="actions"><button id="allow">Kabul Et</button><button id="more" aria-expanded="false" aria-controls="info">Detaylı Bilgi</button></div>
+<div class="actions"><button id="allow">Kabul Et</button><button id="more" aria-expanded="false" aria-controls="info">Tercihleri Yönet</button></div>
 </div>
 <div id="info" hidden><button id="deny">Analiz çerezlerini reddet</button>
 <p>Onay vermeden de siteyi kullanabilirsiniz. Onay verirseniz Google Analytics çerezleriyle sayfa görüntülemeleri, bağlantı tıklamaları ve cihaz bilgileri Google’a iletilebilir. Google, IP adresinden yaklaşık şehir ve ülke bilgisi çıkarabilir.</p>
@@ -60,7 +60,7 @@ try{choice=localStorage.getItem('analytics')}catch{}
 function details(open){
  get('info').hidden=!open;
  get('more').setAttribute('aria-expanded',String(open));
- get('more').textContent=open?'Ayrıntıları kapat':'Detaylı Bilgi';
+ get('more').textContent=open?'Ayrıntıları kapat':'Tercihleri Yönet';
  get('deny').textContent=choice==='yes'?'İznimi geri al':'Analiz çerezlerini reddet';
 }
 function save(v){
