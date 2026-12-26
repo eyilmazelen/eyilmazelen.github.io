@@ -40,7 +40,7 @@ dialog{max-width:min(92vw,470px);border:none;padding:28px;color:inherit}dialog::
 <p id="notice">Google Analytics etkin değil. Bu sayfa analiz çerezi kullanmıyor.</p>
 <form method="dialog"><button id="deny" hidden>Reddet</button><button id="allow" hidden>Kabul et</button><button>Kapat</button></form></dialog>
 <script>
-const id = ""; // GA4 ölçüm kimliği
+const id = "G-B3ES0VRKHG"; // GA4 ölçüm kimliği
 const box=document.querySelector('dialog'), get=s=>document.getElementById(s);
 get('settings').onclick=()=>box.showModal();
 if(/^G-[A-Z0-9]+$/.test(id)){
